@@ -172,7 +172,7 @@ Special requests: ${formData.requests}`;
             </div>
 
             {/* Custom Date Picker Fields */}
-            <div className="relative">
+            <div className="relative z-30">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[13px] font-semibold text-brand-primary mb-2 uppercase tracking-wider">Check-in</label>
@@ -205,14 +205,14 @@ Special requests: ${formData.requests}`;
               {/* Outside click handler underlay */}
               {isCalendarOpen && (
                 <div 
-                  className="fixed inset-0 z-20" 
+                  className="fixed inset-0 z-10" 
                   onClick={() => setIsCalendarOpen(false)}
                 />
               )}
 
               {/* Compact Date Picker Popover */}
               {isCalendarOpen && (
-                <div className="absolute top-[82px] left-0 right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 w-full max-w-[280px] bg-white border border-brand-border rounded-card shadow-card-hover p-3 z-30 animate-fade-in mx-auto">
+                <div className="absolute top-[82px] left-0 right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 w-full max-w-[280px] bg-white border border-brand-border rounded-card shadow-card-hover p-3 z-20 animate-fade-in mx-auto">
                   {/* Popover Header */}
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-headings text-[14px] font-bold text-brand-primary">
