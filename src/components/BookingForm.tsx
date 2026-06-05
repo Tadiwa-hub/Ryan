@@ -16,7 +16,11 @@ interface AvailabilityRecord {
   note?: string;
 }
 
-const BookingForm = () => {
+interface BookingFormProps {
+  selectedRoomId?: string;
+}
+
+const BookingForm: React.FC<BookingFormProps> = ({ selectedRoomId }) => {
   const bookableRooms = ROOMS.filter(r => !r.isComplimentary);
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -32,6 +36,12 @@ const BookingForm = () => {
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [calendarDate, setCalendarDate] = useState(new Date());
   const [availability, setAvailability] = useState<AvailabilityRecord[]>([]);
+
+  useEffect(() => {
+    if (selectedRoomId) {
+      setFormData(prev => ({ ...prev, room: selectedRoomId }));
+    }
+  }, [selectedRoomId]);
 
   useEffect(() => {
     const fetchAvailability = async () => {
@@ -228,8 +238,8 @@ Special requests: ${formData.requests}`;
 
                   {/* Calendar Days Grid */}
                   <div className="grid grid-cols-7 gap-0.5 text-center mb-3">
-                    {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(day => (
-                      <span key={day} className="text-[9px] uppercase font-bold text-brand-text-light py-0.5">
+                    {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((day, idx) => (
+                      <span key={`${day}-${idx}`} className="text-[9px] uppercase font-bold text-brand-text-light py-0.5">
                         {day}
                       </span>
                     ))}

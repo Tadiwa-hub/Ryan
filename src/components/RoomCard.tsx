@@ -20,9 +20,10 @@ interface RoomCardProps {
     isComplimentary?: boolean;
     capacity?: number;
   };
+  onSelectRoom?: (roomId: string) => void;
 }
 
-const RoomCard: React.FC<RoomCardProps> = ({ room }) => {
+const RoomCard: React.FC<RoomCardProps> = ({ room, onSelectRoom }) => {
   return (
     <div
       className={cn(
@@ -122,6 +123,7 @@ const RoomCard: React.FC<RoomCardProps> = ({ room }) => {
           {!room.isComplimentary ? (
             <a
               href="#book"
+              onClick={() => onSelectRoom?.(room.id)}
               className="flex items-center gap-2 bg-brand-primary text-white px-4 py-2 rounded-md text-[13px] font-body transition-colors hover:bg-brand-accent"
             >
               Book Now <ArrowRight size={14} />
