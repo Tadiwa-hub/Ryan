@@ -75,7 +75,8 @@ app.post('/api/bookings', async (c) => {
 // Admin: Login
 app.post('/api/admin/login', async (c) => {
   const { password } = await c.req.json()
-  if (password === c.env.ADMIN_PASSWORD) {
+  const adminPassword = c.env.ADMIN_PASSWORD || 'Ryan2026';
+  if (password === adminPassword) {
     const token = crypto.randomUUID()
     const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
     
