@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-white: #FFFFFF;
+  --color-brand-surface: #FAFAF8;
+  --color-brand-primary: #1A1A1A;
+  --color-brand-accent: #C9A96E;
+  --color-brand-border: #EEEBE6;
+  --color-brand-text-primary: #1A1A1A;
+  --color-brand-text-secondary: #6B6B6B;
+  --color-brand-text-light: #AAAAAA;
+  --color-brand-success: #16A34A;
+  --color-brand-warning: #D97706;
+  --color-brand-danger: #DC2626;
+
+  --font-headings: "Cormorant Garamond", serif;
+  --font-body: "Inter", sans-serif;
+
+  --shadow-card: 0 2px 16px rgba(0, 0, 0, 0.07);
+  --shadow-card-hover: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+  --radius-card: 16px;
+  --radius-button: 8px;
+  --radius-image: 12px;
+}
+
+@layer base {
+  body {
+    @apply font-body bg-brand-white text-brand-text-primary;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headings;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply bg-brand-accent text-white px-6 py-2.5 rounded-button font-body transition-all duration-250 hover:opacity-90;
+  }
+  
+  .btn-outline-gold {
+    @apply border border-brand-accent text-brand-accent px-6 py-2.5 rounded-button font-body transition-all duration-250 hover:bg-brand-accent hover:text-white;
+  }
+
+  .card {
+    @apply bg-white border border-brand-border rounded-card shadow-card transition-all duration-250 hover:-translate-y-1 hover:shadow-card-hover;
+  }
+}

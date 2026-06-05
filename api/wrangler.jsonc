@@ -1,0 +1,12 @@
+{
+  "name": "ryans-guesthouse-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ryans-guesthouse-db",
+      "database_id": "a4f96b0b-e6ea-497e-9679-7fe64b911dda"
+    }
+  ]
+}
